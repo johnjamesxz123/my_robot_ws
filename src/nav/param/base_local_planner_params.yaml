@@ -1,0 +1,52 @@
+TrajectoryPlannerROS:
+
+# # Robot Configuration Parameters
+#   max_vel_x: 0.5 # X 方向最大速度
+#   min_vel_x: 0.1 # X 方向最小速速
+
+#   max_vel_theta:  1.0 # 
+#   min_vel_theta: -1.0
+#   min_in_place_vel_theta: 1.0
+
+#   acc_lim_x: 1.0 # X 加速限制
+#   acc_lim_y: 0.0 # Y 加速限制
+#   acc_lim_theta: 0.6 # 角速度加速限制
+
+# # Goal Tolerance Parameters，目标公差
+#   xy_goal_tolerance: 0.10
+#   yaw_goal_tolerance: 0.05
+
+# # Differential-drive robot configuration
+# # 是否是全向移动机器人
+#   holonomic_robot: false
+
+# # Forward Simulation Parameters，前进模拟参数
+#   # sim_time: 0.8 #增大此参数可以使得全局路径和局部路径规划更相符，但会增加计算时间。减小此参数可以使得局部路径规划更快，但可能会导致全局路径和局部路径不相符。
+#   sim_time: 1.5
+#   vx_samples: 18
+#   vtheta_samples: 20
+#   sim_granularity: 0.05
+# Robot Configuration Parameters
+  max_vel_x: 1.2        # 直线最高速（略低于1.5以保证控制稳定）
+  min_vel_x: 0.05       # 允许更慢的速度以提高终点精度
+
+  max_vel_theta: 2.0    # 旋转最高速
+  min_vel_theta: -2.0   # 允许负角速度
+  min_in_place_vel_theta: 0.8
+
+  acc_lim_x: 2.0        # 直线加速能力
+  acc_lim_y: 0.0 
+  acc_lim_theta: 2.0    # 转弯加速能力
+
+# Goal Tolerance Parameters
+  xy_goal_tolerance: 0.08   # 更严格的 xy 终点容忍
+  yaw_goal_tolerance: 0.03  # 更严格的朝向容忍
+
+  holonomic_robot: false
+
+# Forward Simulation Parameters
+# 减少 sim_time、增加样本以在更短模拟时间内更细致地搜索轨迹，降低延迟
+  sim_time: 1.0
+  vx_samples: 21
+  vtheta_samples: 30
+  sim_granularity: 0.03

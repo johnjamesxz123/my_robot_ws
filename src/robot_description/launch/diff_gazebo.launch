@@ -1,0 +1,36 @@
+<launch>
+  <!-- 加载机器人模型 -->
+  <param name="robot_description" command="$(find xacro)/xacro '$(find robot_description)/urdf/robot.xacro'" />
+
+  <!-- 加载控制器参数 -->
+  <rosparam file="$(find robot_description)/launch/controller.yaml" command="load" />
+  <arg name="rvizconfig" default="$(find robot_description)/launch/urdf.rviz"/>
+  <!-- 启动 Gazebo 世界 -->
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <!-- <arg name="world_name" value="$(find robot_description)/worlds/box_house.world" /> -->
+    <arg name="world_name" value="$(find robot_description)/worlds/custom_room.world" />
+    <arg name="paused" value="false" />
+    <arg name="use_sim_time" value="true" />
+    <arg name="gui" value="true" />
+    <arg name="headless" value="false" />
+    <arg name="debug" value="false" />
+    </include>
+
+  <!-- 生成机器人 -->
+  <node name="spawn_urdf" pkg="gazebo_ros" type="spawn_model"
+        args="-param robot_description -urdf -model robot"
+        respawn="false" output="screen" />
+
+  <!-- TF 发布（base_footprint->base_link 等静态变换） -->
+  <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" >
+        <param name="publish_frequency" value="100.0"/> 
+  </node>
+
+  <!-- 启动所有控制器 -->
+  <node name="controller_spawner" pkg="controller_manager" type="spawner" 
+        args="joint_state_controller" output="screen" />
+
+  <node name="joint_state_publisher" pkg="joint_state_publisher" type="joint_state_publisher" />
+  <!-- <node name="rviz" pkg="rviz" args="-d $(arg rvizconfig)" type="rviz" required="true"/> -->
+  
+</launch>

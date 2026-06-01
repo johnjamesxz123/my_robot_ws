@@ -1,0 +1,2 @@
+Astar_Path_Planner/astar_planner:nav:robot_description
+-DCATKIN_DEVEL_PREFIX=/home/rosdemo/my_robot_ws/devel -DCMAKE_INSTALL_PREFIX=/home/rosdemo/my_robot_ws/install -G Unix Makefiles
